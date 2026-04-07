@@ -1,0 +1,187 @@
+basePath: /
+definitions:
+  entity.AnalyzeRequest:
+    properties:
+      database:
+        type: string
+      prompt:
+        type: string
+    required:
+    - database
+    - prompt
+    type: object
+  entity.ESSearchRequest:
+    properties:
+      aggregations:
+        additionalProperties: true
+        type: object
+      from:
+        type: integer
+      index:
+        type: string
+      query:
+        type: string
+      size:
+        type: integer
+      sort:
+        items:
+          type: string
+        type: array
+      source:
+        items:
+          type: string
+        type: array
+    required:
+    - index
+    type: object
+  entity.QueryRequest:
+    properties:
+      database:
+        type: string
+      query:
+        type: string
+    required:
+    - database
+    - query
+    type: object
+  response.Response:
+    properties:
+      data: {}
+      error:
+        type: string
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: REST API untuk integrasi Ollama (LLM) dengan MySQL dan Elasticsearch
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: API Ollama Documentation
+  version: "1.0"
+paths:
+  /api/v1/analyze:
+    post:
+      consumes:
+      - application/json
+      description: Convert natural language to SQL, execute, and analyze result using
+        Ollama
+      parameters:
+      - description: Analyze request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entity.AnalyzeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Analyze with Ollama
+      tags:
+      - Analyze
+  /api/v1/databases:
+    get:
+      consumes:
+      - application/json
+      description: Get all available databases from MySQL
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: List databases
+      tags:
+      - MySQL
+  /api/v1/databases/{name}/tables:
+    get:
+      consumes:
+      - application/json
+      description: Get all tables from a specific database
+      parameters:
+      - description: Database name
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: List tables in database
+      tags:
+      - MySQL
+  /api/v1/es/search:
+    post:
+      consumes:
+      - application/json
+      description: Search documents in Elasticsearch index
+      parameters:
+      - description: Search request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entity.ESSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Search Elasticsearch
+      tags:
+      - Elasticsearch
+  /api/v1/mysql/query:
+    post:
+      consumes:
+      - application/json
+      description: Execute a raw SQL query on a specific database
+      parameters:
+      - description: Query request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entity.QueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Execute SQL query
+      tags:
+      - MySQL
+  /health:
+    get:
+      description: Check API and services health status
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Health check
+      tags:
+      - Health
+swagger: "2.0"

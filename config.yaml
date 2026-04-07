@@ -1,0 +1,20 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+mysql:
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: ""
+  database: ""
+  max_open_conns: 25
+  max_idle_conns: 5
+
+elasticsearch:
+  url: "http://localhost:9200"
+
+ollama:
+  url: "http://localhost:11434"
+  model: "llama3.2:1b"
+  timeout: 300
